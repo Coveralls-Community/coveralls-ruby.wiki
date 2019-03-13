@@ -11,6 +11,24 @@ COVERALLS_SERVICE_NAME=CIRCLECI
 Getting coveralls to work with workflows and parallel builds. 
 
 ```yml
+version: 2.1
+
+# This is entirely unique to your app, but leaving an example for completeness
+executors:
+  my-simple-executor:
+    docker:
+      - image: circleci/ruby:2.6.1-node
+  my-executor:
+    environment:
+      FOO: bar
+      RAILS_ENV: test
+    docker:
+      # specify the version you desire here
+      - image: circleci/ruby:2.6.1-node
+      - image: circleci/postgres:10.6-alpine
+      - image: redis:5.0.0
+    working_directory: ~/my-app
+
 jobs:
   test:
     parallelism: 2
@@ -39,7 +57,7 @@ jobs:
           path: /coverage
           destination: coverage
   notify_coveralls:
-    executor: my-executor
+    executor: my-simple-executor
     steps:
       - run:
           name: Notify coveralls
@@ -53,3 +71,6 @@ workflows:
       - test
       - notify_coveralls
 ```
+
+References: 
+https://docs.coveralls.io/parallel-build-webhook
