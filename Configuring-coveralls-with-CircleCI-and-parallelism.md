@@ -72,5 +72,10 @@ workflows:
       - notify_coveralls
 ```
 
-References: 
-https://docs.coveralls.io/parallel-build-webhook
+References:
+
+- [Official documentation on parallel builds](https://docs.coveralls.io/parallel-build-webhook)
+- [CircleCI 2.0 and webhooks](https://discuss.circleci.com/t/circleci-2-0-notifications-webhooks/19075/8)
+- [CircleCI 2.0 and webooks pt 2](https://discuss.circleci.com/t/webhook-support-removed-from-documentation-still-supported/19984)
+- [... pt 3](https://discuss.circleci.com/t/webhooks-not-working-with-circleci-v2/20623)
+- ["Mocking" legacy webhooks via workflows](https://github.com/circleci/circleci-docs/issues/2411)
