@@ -1,5 +1,7 @@
 ### Using Coveralls with CircleCI 2.0
 
+**Warning**: This will require the proposed changes https://github.com/Coveralls-Community/coveralls-ruby/pull/24/files
+
 Setup your required environment variables
 
 ```
